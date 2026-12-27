@@ -1,0 +1,25 @@
+{{/* Menu ukazuje jen aktuální předmět; na úvodní stránce seznam předmětů. */}}
+{{ if .FirstSection.IsHome }}
+<ul>
+  {{ range site.Home.Sections }}
+  <li><a href="{{ .RelPermalink }}">{{ partial "docs/title" . }}</a></li>
+  {{ end }}
+</ul>
+{{ else }}
+<p><a href="{{ site.Home.RelPermalink }}">← Všechny předměty</a></p>
+<div data-predmet="{{ .FirstSection.RelPermalink }}">
+  <a href="{{ .FirstSection.RelPermalink }}"{{ if eq . .FirstSection }} class="active"{{ end }}><strong>{{ partial "docs/title" .FirstSection }}</strong></a>
+  {{ template "predmet-stranky" (dict "Sekce" .FirstSection "Aktualni" .) }}
+</div>
+{{ end }}
+
+{{ define "predmet-stranky" }}
+<ul>
+  {{ range where .Sekce.Pages "Params.bookHidden" "ne" true }}
+  <li>
+    <a href="{{ .RelPermalink }}"{{ if eq . $.Aktualni }} class="active"{{ end }}>{{ partial "docs/title" . }}</a>
+    {{ if .IsSection }}{{ template "predmet-stranky" (dict "Sekce" . "Aktualni" $.Aktualni) }}{{ end }}
+  </li>
+  {{ end }}
+</ul>
+{{ end }}

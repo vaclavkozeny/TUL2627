@@ -1,0 +1,19 @@
+baseURL = 'https://vaclavkozeny.github.io/TUL2627/'
+locale = 'cs-cz'
+defaultContentLanguage = 'cs'
+title = 'Zkoušky 2026/27'
+theme = 'hugo-book'
+disableKinds = ['taxonomy', 'term', 'rss']
+
+[markup.goldmark.renderer]
+  unsafe = true
+[markup.goldmark.extensions.passthrough]
+  enable = true
+  [markup.goldmark.extensions.passthrough.delimiters]
+    block = [['$$', '$$'], ['\[', '\]']]
+    inline = [['$', '$'], ['\(', '\)']]
+
+[params]
+  BookSection = '*'
+  BookTheme = 'dark'
+  BookPortableLinks = 'warning'

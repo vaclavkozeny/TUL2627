@@ -1,0 +1,18 @@
+{{/* Úvodní stránka: přehled předmětů. Stránka předmětu: seznam otázek. */}}
+{{ if .IsHome }}
+<div class="predmety">
+  {{ range .Sections }}
+  {{ $hotovo := where .RegularPagesRecursive "Params.hotovo" true }}
+  <a class="predmet" href="{{ .RelPermalink }}">
+    <strong>{{ partial "docs/title" . }}</strong>
+    <small>hotovo {{ len $hotovo }} / {{ len .RegularPagesRecursive }}</small>
+  </a>
+  {{ end }}
+</div>
+{{ else if .IsSection }}
+<ul class="otazky">
+  {{ range .Pages }}
+  <li><a href="{{ .RelPermalink }}">{{ partial "docs/title" . }}</a>{{ if .Params.hotovo }} ✅{{ end }}</li>
+  {{ end }}
+</ul>
+{{ end }}

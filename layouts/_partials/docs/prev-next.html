@@ -1,0 +1,8 @@
+{{/* Předchozí/další jen v rámci předmětu. */}}
+{{ if .IsPage }}
+{{ $stranky := .CurrentSection.RegularPages }}
+<div class="flex flex-wrap justify-between">
+  <span>{{ with $stranky.Next . }}<a href="{{ .RelPermalink }}">← {{ partial "docs/title" . }}</a>{{ end }}</span>
+  <span>{{ with $stranky.Prev . }}<a href="{{ .RelPermalink }}">{{ partial "docs/title" . }} →</a>{{ end }}</span>
+</div>
+{{ end }}

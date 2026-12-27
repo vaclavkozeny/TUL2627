@@ -1,0 +1,198 @@
+/* Barvy a písmo podle aplikace athlete (crates/app/src/theme.rs). */
+@font-face {
+  font-family: Inter;
+  src: url("fonts/Inter-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Inter;
+  src: url("fonts/Inter-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  --ground: #1a1921;
+  --card: #24222d;
+  --raised: #322f3e;
+  --accent: #a993c7;
+  --on-accent: #232c3d;
+  --text: #f2f0f6;
+  --soft: #b5b0c2;
+}
+
+/* Tisk zůstává ve světlých barvách. */
+@media screen {
+  :root[data-theme="dark"] {
+    --body-background: var(--ground);
+    --body-font-color: var(--text);
+
+    --color-link: var(--accent);
+    --color-visited-link: var(--accent);
+
+    --gray-100: var(--raised);
+    --gray-200: #474550;
+    --gray-500: var(--soft);
+
+    --color-accent-default: var(--accent);
+    --color-accent-note: #7fb2f0;
+    --color-accent-tip: #8fd6a8;
+    --color-accent-important: var(--accent);
+    --color-accent-warning: #f0a552;
+    --color-accent-caution: #f07a7a;
+  }
+}
+
+@media print {
+  :root[data-theme="dark"] {
+    color-scheme: light;
+    --body-background: white;
+    --body-font-color: black;
+    --color-link: black;
+    --color-visited-link: black;
+    --gray-100: #f8f9fa;
+    --gray-200: #ccc;
+  }
+}
+
+:root {
+  --border-radius: 0.5rem;
+  --layout-max-width: none;
+  --content-max-width: none;
+  --menu-width: 18rem;
+  --text-max-width: 60rem; /* delší řádky se špatně čtou */
+}
+
+body {
+  font-family: Inter, sans-serif;
+}
+
+b,
+strong,
+.markdown th {
+  font-weight: 600;
+}
+
+::selection {
+  background: rgb(169 147 199 / 40%);
+}
+
+/* Panely */
+@media screen {
+  .book-page {
+    background: var(--card);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+  }
+
+  .book-menu .book-menu-content {
+    background: var(--card);
+  }
+}
+
+@media screen and (min-width: 56.01rem) {
+  .book-container {
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .book-page {
+    min-height: calc(100vh - 2rem);
+    min-width: 0;
+    margin: 0;
+    padding: 2rem 2.5rem;
+  }
+
+  .book-menu .book-menu-content {
+    top: 1rem;
+    bottom: 1rem;
+    padding: 1.25rem;
+    border-radius: 0.75rem;
+  }
+}
+
+/* Obsah stránky vpravo jen tam, kde nějaký je. */
+.book-toc:not(:has(li)) {
+  display: none;
+}
+
+@media screen and (min-width: 56.01rem) and (max-width: 75rem) {
+  .book-toc {
+    display: none;
+  }
+}
+
+.book-article > :is(p, ul, ol, dl, blockquote) {
+  max-width: var(--text-max-width);
+}
+
+/* Menu */
+.book-menu nav a {
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--border-radius);
+}
+
+.book-menu nav a[href]:hover {
+  opacity: 1;
+  background: rgb(255 255 255 / 8%);
+}
+
+.book-menu nav a.active,
+.book-menu nav a.active:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Přehled předmětů a otázek */
+.predmety {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1rem;
+}
+
+.predmet[href] {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  padding: 1rem;
+  background: var(--raised);
+  border-radius: var(--border-radius);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.predmet small {
+  color: var(--soft);
+}
+
+.predmet:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.predmet:hover small {
+  color: inherit;
+}
+
+.otazky {
+  line-height: 2;
+}
+
+.markdown table {
+  background: none;
+}
+
+/* Zvýraznění kódu má barvu pozadí přímo v HTML. */
+.markdown .highlight pre {
+  background: var(--gray-100) !important;
+}
+
+/* Matematika */
+.katex-display {
+  max-width: var(--text-max-width);
+  overflow: auto hidden;
+  padding: 0.25rem 0;
+}

@@ -1,0 +1,9 @@
+{{- /* Matematika se vykreslí už při sestavení, v prohlížeči neběží žádný skript. */ -}}
+{{- $opts := dict "output" "htmlAndMathml" "displayMode" (eq .Type "block") "throwOnError" true "strict" "ignore" -}}
+{{- with try (transform.ToMath .Inner $opts) -}}
+  {{- with .Err -}}
+    {{- warnf "Chyba v matematice (%s): %s" $.Position . -}}<code>{{ $.Inner }}</code>
+  {{- else -}}
+    {{- .Value -}}
+  {{- end -}}
+{{- end -}}

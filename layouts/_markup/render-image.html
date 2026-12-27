@@ -1,0 +1,12 @@
+{{- /* Obrázek se hledá u stránky, ve složce předmětu a nakonec v assets/. */ -}}
+{{- $src := .Destination -}}
+{{- if not (or (urls.Parse $src).IsAbs (strings.HasPrefix $src "/")) -}}
+  {{- $cesta := strings.TrimPrefix "./" $src -}}
+  {{- with or (.Page.Resources.Get $cesta) (.Page.CurrentSection.Resources.Get $cesta) (.Page.FirstSection.Resources.Get $cesta) (resources.Get $cesta) -}}
+    {{- $src = .RelPermalink -}}
+  {{- else -}}
+    {{- errorf "Obrázek %q nenalezen (%s)" $src .Position -}}
+  {{- end -}}
+{{- end -}}
+<img src="{{ $src | safeURL }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" />
+{{- /**/ -}}

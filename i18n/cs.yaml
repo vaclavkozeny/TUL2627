@@ -1,0 +1,12 @@
+# Uvnitř předmětu hledá jen v něm, na úvodní stránce všude.
+- id: bookSearchConfig
+  translation: |
+    {
+      searchOptions: {
+        boost: { title: 2 },
+        prefix: true,
+        fuzzy: 0.2,
+        combineWith: 'AND',
+        filter: hit => hit.href.startsWith(document.querySelector('[data-predmet]')?.dataset.predmet ?? '')
+      }
+    }
