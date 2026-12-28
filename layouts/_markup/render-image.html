@@ -1,5 +1,18 @@
-{{- /* Obrázek se hledá u stránky, ve složce předmětu a nakonec v assets/. */ -}}
+{{- /* Obrázek se hledá u stránky, ve složce předmětu a nakonec v assets/.
+       Šířka se píše na konec titulku: ![popis](img/a.png "w=400") v pixelech,
+       "w=50%" podle šířky textu, "Titulek w=400" i s titulkem. */ -}}
 {{- $src := .Destination -}}
+{{- $titulek := .Title -}}
+{{- $sirka := "" -}}
+{{- with findRESubmatch `^(?:(.*)\s)?w=([0-9]+)(%|px)?$` .Title 1 -}}
+  {{- $casti := index . 0 -}}
+  {{- $titulek = index $casti 1 -}}
+  {{- $sirka = printf "%s%s" (index $casti 2) (index $casti 3 | default "px") -}}
+{{- else -}}
+  {{- if findRE `(^|\s)w=\S*$` .Title 1 -}}
+    {{- errorf "Neplatná šířka obrázku %q, použij \"w=400\" nebo \"w=50%%\" (%s)" .Title .Position -}}
+  {{- end -}}
+{{- end -}}
 {{- if not (or (urls.Parse $src).IsAbs (strings.HasPrefix $src "/")) -}}
   {{- $cesta := strings.TrimPrefix "./" $src -}}
   {{- with or (.Page.Resources.Get $cesta) (.Page.CurrentSection.Resources.Get $cesta) (.Page.FirstSection.Resources.Get $cesta) (resources.Get $cesta) -}}
@@ -8,5 +21,5 @@
     {{- errorf "Obrázek %q nenalezen (%s)" $src .Position -}}
   {{- end -}}
 {{- end -}}
-<img src="{{ $src | safeURL }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" />
+<img src="{{ $src | safeURL }}" alt="{{ .Text }}"{{ with $titulek }} title="{{ . }}"{{ end }}{{ with $sirka }} style="{{ printf "width: %s" . | safeCSS }}"{{ end }} loading="lazy" />
 {{- /**/ -}}
