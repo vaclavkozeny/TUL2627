@@ -124,8 +124,10 @@ strong,
   }
 }
 
-.book-article > :is(p, ul, ol, dl, blockquote) {
+/* Obsah je uprostřed panelu. */
+.book-page > :not(.book-menu-overlay) {
   max-width: var(--text-max-width);
+  margin-inline: auto;
 }
 
 /* Prázdný řádek mezi odrážkami v .md nemění mezery na webu. */
@@ -205,7 +207,6 @@ strong,
 
 /* Matematika */
 .katex-display {
-  max-width: var(--text-max-width);
   overflow: auto hidden;
   padding: 0.25rem 0;
 }
